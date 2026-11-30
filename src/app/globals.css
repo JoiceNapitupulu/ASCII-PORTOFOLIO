@@ -1,26 +1,108 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #1b1918;
+  --surface: #242120;
+  --surface-elevated: #2b2826;
+  --ink: #f7f2eb;
+  --ink-pure: #ffffff;
+  --ink-muted: #b8b2a9;
+  --lime: #c1fe00;
+  --pink: #ff1f9f;
+  --purple: #990dce;
+  --cobalt: #304598;
+  --border: rgba(247, 242, 235, 0.14);
+  --border-strong: rgba(193, 254, 0, 0.72);
+  --background: #1b1918;
+  --foreground: #f7f2eb;
+  --primary: #c1fe00;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: var(--bg);
+  --color-foreground: var(--ink);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-muted: var(--ink-muted);
+  --color-lime: var(--lime);
+  --color-pink: var(--pink);
+  --color-purple: var(--purple);
+  --color-cobalt: var(--cobalt);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  --font-pixel: var(--font-pixel);
+  --font-mono: var(--font-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background-color: var(--bg);
+  color: var(--ink);
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--lime);
+  color: #1b1918;
+}
+
+.font-editorial {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.font-sans-clean {
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel), var(--font-mono), monospace;
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+.text-stroke-pink {
+  -webkit-text-stroke: 1.5px #ff1f9f;
+  color: transparent;
+}
+
+.text-stroke-cream {
+  -webkit-text-stroke: 1.5px #f7f2eb;
+  color: transparent;
+}
+
+@keyframes tilt-stream {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-tilt-stream {
+  display: flex;
+  width: max-content;
+  animation: tilt-stream 40s linear infinite;
+}
+
+.group:hover .animate-tilt-stream,
+.group:focus-within .animate-tilt-stream {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-tilt-stream {
+    animation: none;
+  }
 }
