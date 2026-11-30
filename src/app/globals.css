@@ -37,7 +37,28 @@
 html {
   background-color: var(--bg);
   color: var(--ink);
+  color-scheme: dark;
   scroll-behavior: smooth;
+  scrollbar-color: rgba(247, 242, 235, 0.32) #1b1918;
+}
+
+/* Dark editorial scrollbar on Windows/Chrome */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: #1b1918;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(247, 242, 235, 0.28);
+  border: 2px solid #1b1918;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: #c1fe00;
 }
 
 body {

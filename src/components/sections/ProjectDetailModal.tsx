@@ -23,7 +23,15 @@ export function ProjectDetailModal({
 
   useEffect(() => {
     setScrollLocked(Boolean(project));
-    return () => setScrollLocked(false);
+    if (project) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      setScrollLocked(false);
+      document.body.style.overflow = "";
+    };
   }, [project, setScrollLocked]);
 
   useEffect(() => {
@@ -42,20 +50,28 @@ export function ProjectDetailModal({
           role="dialog"
           aria-modal="true"
           aria-labelledby="modal-project-title"
+          data-lenis-prevent=""
+          data-lenis-prevent-wheel=""
+          data-lenis-prevent-touch=""
+          onWheel={(e) => e.stopPropagation()}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/75 backdrop-blur-xs p-4 sm:p-6"
+          className="fixed inset-0 z-[90] flex items-center justify-center bg-black/75 backdrop-blur-xs p-4 sm:p-6 overscroll-contain"
         >
           <motion.div
+            data-lenis-prevent=""
+            data-lenis-prevent-wheel=""
+            data-lenis-prevent-touch=""
+            onWheel={(e) => e.stopPropagation()}
             initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.98 }}
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto border border-[#C1FE00]/75 bg-[#1B1918] text-[#F7F2EB]"
+            className="relative w-full max-w-3xl max-h-[88vh] overflow-y-auto overscroll-contain border border-[#C1FE00]/75 bg-[#1B1918] text-[#F7F2EB]"
           >
             {/* Top sticky bar */}
             <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#F7F2EB]/15 bg-[#242120] px-5 py-3.5">
