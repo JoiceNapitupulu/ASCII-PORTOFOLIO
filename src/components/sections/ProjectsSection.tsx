@@ -5,12 +5,9 @@ import { ArrowUpRight, Disc3, ExternalLink, GitBranch } from "lucide-react";
 import DiscCascadeCarousel, {
   type DiscCascadeItem,
 } from "@/components/21st/disc-cascade-carousel";
-import TiltedGridGallery from "@/components/21st/tilted-grid-gallery";
-import {
-  DESIGN_ARCHIVE_PROJECTS,
-  FLAGSHIP_PROJECTS,
-  type ProjectItem,
-} from "@/data/projects";
+import BookCarouselReadingMode from "@/components/21st/book-carousel-reading-mode";
+import { FLAGSHIP_PROJECTS, type ProjectItem } from "@/data/projects";
+import { DESIGN_BOOKS } from "@/data/designBooks";
 import { ProjectDetailModal } from "@/components/sections/ProjectDetailModal";
 import { PinkAsciiCloud } from "@/components/ascii/NadiaOrnaments";
 import { cn } from "@/lib/utils";
@@ -19,10 +16,9 @@ const FILTER_TABS = ["ALL", "Fullstack", "AI & Mobile", "Systems & DB"] as const
 type FilterTab = (typeof FILTER_TABS)[number];
 
 /**
- * ProjectsSection — Keeps the 21st.dev 3D CD Disc Carousel and Tilted Grid Gallery
- * showcase intact, styled seamlessly into Nadia's #1B1918 charcoal editorial
- * aesthetic ("some of" + cobalt "click to more detail" badge, and purple italic
- * "my works" over pink dotted ASCII cloud art).
+ * ProjectsSection — Houses the 3D CD Disc Carousel for Engineering & Systems
+ * projects under "some of", and the 3D Book Carousel with Reading Mode for
+ * Joice's UI/UX & Graphic Design works under "my works".
  */
 export function ProjectsSection() {
   const [filter, setFilter] = useState<FilterTab>("ALL");
@@ -193,7 +189,7 @@ export function ProjectsSection() {
         </div>
 
         {/* Nadia Purple Italic "my works" over Pink Dotted ASCII Clouds */}
-        <div className="relative mt-20 mb-4 flex flex-col items-center justify-center text-center">
+        <div className="relative mt-20 mb-8 flex flex-col items-center justify-center text-center">
           <div className="pointer-events-none opacity-80 overflow-hidden max-w-full">
             <PinkAsciiCloud />
           </div>
@@ -201,18 +197,15 @@ export function ProjectsSection() {
             my works
           </h3>
           <p className="mt-3 font-sans-clean text-xs sm:text-sm italic text-[#B8B2A9]">
-            UI/UX Case Studies &amp; Visual Archive — hover to pause, click any card to inspect
+            UI/UX Case Studies &amp; Graphic Design Archive — browse the 3D bookshelf, click a book to enter Reading Mode
           </p>
         </div>
 
-        {/* Tilted Grid Design Stream */}
-        <TiltedGridGallery
-          items={DESIGN_ARCHIVE_PROJECTS}
-          onSelect={(project) => setSelectedProject(project)}
-        />
+        {/* 3D Book Carousel with Reading Mode */}
+        <BookCarouselReadingMode books={DESIGN_BOOKS} />
       </div>
 
-      {/* Case Study Drawer / Modal */}
+      {/* Case Study Drawer / Modal for Engineering Discs */}
       <ProjectDetailModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}
