@@ -8,9 +8,10 @@ export const PROFILE = {
   location: "Cengkareng, Jakarta · Laguboti, North Sumatra",
   status: "OPEN TO INTERNSHIPS & COLLABORATIONS",
   email: "jooiceans@gmail.com",
-  phone: "+62 813-1745-5826",
   github: "https://github.com/JoiceNapitupulu",
-  linkedin: "https://www.linkedin.com/in/joice-anastasya-napitupulu",
+  linkedin: "https://www.linkedin.com/in/joicenapitupulu",
+  instagram: "https://www.instagram.com/jooicean",
+  instagramHandle: "@jooicean",
   website: "https://joicenapitupulu.my.id/",
   summary:
     "Information Systems undergraduate at Institut Teknologi Del bridging fullstack software engineering, relational database architecture, BPMN business process modeling, and human-centered UI/UX design.",

@@ -36,18 +36,18 @@ export function ContactFooter() {
     },
     {
       label: "LinkedIn",
-      value: "Joice Anastasya Napitupulu",
+      value: "in/joicenapitupulu",
       href: PROFILE.linkedin,
+    },
+    {
+      label: "Instagram",
+      value: PROFILE.instagramHandle,
+      href: PROFILE.instagram,
     },
     {
       label: "Website",
       value: "joicenapitupulu.my.id",
       href: PROFILE.website,
-    },
-    {
-      label: "Phone / WhatsApp",
-      value: PROFILE.phone,
-      href: `tel:${PROFILE.phone.replace(/\s+/g, "")}`,
     },
   ];
 
