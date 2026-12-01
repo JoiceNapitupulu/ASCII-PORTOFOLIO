@@ -116,46 +116,4 @@ export const GRAPHIC_DESIGN_CARDS: GraphicDesignWork[] = [
     ],
     tools: ["Canva", "Photo Compositing", "Typography"],
   },
-  {
-    id: "topup-hsr",
-    title: "Game Top-Up Promo — Honkai: Star Rail",
-    subtitle: "Commercial Storefront Visual",
-    organization: "Commercial Graphic Design",
-    year: "2025",
-    imgUrl: "/design/topup-hsr.png",
-    overview:
-      "Sci-fi inspired promotional storefront graphic for Honkai: Star Rail digital top-up packages with sharp contrast and clean callout badges.",
-    highlights: [
-      {
-        label: "Layout System",
-        text: "Repeatable storefront grid adapted seamlessly to sci-fi character aesthetics.",
-      },
-      {
-        label: "Readability",
-        text: "High-contrast numeric badges readable even at small mobile feed sizes.",
-      },
-    ],
-    tools: ["Canva", "Commercial Poster", "Typography"],
-  },
-  {
-    id: "topup-lads",
-    title: "Game Top-Up Promo — Love and Deepspace",
-    subtitle: "Commercial Storefront Visual",
-    organization: "Commercial Graphic Design",
-    year: "2025",
-    imgUrl: "/design/topup-lads.png",
-    overview:
-      "Sleek commercial graphic tailored for Love and Deepspace storefront promotions, combining atmospheric lighting with sharp pricing typography.",
-    highlights: [
-      {
-        label: "Atmosphere",
-        text: "Soft cinematic glow harmonized with sharp editorial storefront labels.",
-      },
-      {
-        label: "Brand Consistency",
-        text: "Unified across the multi-title game top-up poster series.",
-      },
-    ],
-    tools: ["Canva", "Commercial Poster", "Art Direction"],
-  },
 ];
