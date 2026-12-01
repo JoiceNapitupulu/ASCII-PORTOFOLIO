@@ -38,10 +38,15 @@ export function BookCarouselReadingMode({
   const [galleryIdx, setGalleryIdx] = useState(0);
   const dragStartRef = useRef<{ x: number; moved: boolean } | null>(null);
 
+  const hasMultipleCategories = useMemo(
+    () => new Set(books.map((b) => b.category)).size > 1,
+    [books]
+  );
+
   const visibleBooks = useMemo(() => {
-    if (filter === "ALL") return books;
+    if (!hasMultipleCategories || filter === "ALL") return books;
     return books.filter((b) => b.category === filter);
-  }, [books, filter]);
+  }, [books, filter, hasMultipleCategories]);
 
   const safeIdx = Math.min(activeIndex, Math.max(visibleBooks.length - 1, 0));
   const activeBook = visibleBooks[safeIdx] ?? visibleBooks[0];
@@ -120,38 +125,49 @@ export function BookCarouselReadingMode({
 
   return (
     <div className="w-full">
-      {/* Filter Pills & Shelf Counter */}
+      {/* Filter Pills (when multiple categories) or Category Header + Shelf Counter */}
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
-        <div
-          className="flex flex-wrap gap-2"
-          role="tablist"
-          aria-label="Filter design books"
-        >
-          {BOOK_FILTERS.map((tab) => {
-            const count =
-              tab === "ALL"
-                ? books.length
-                : books.filter((b) => b.category === tab).length;
-            const selected = filter === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                role="tab"
-                aria-selected={selected}
-                onClick={() => handleFilterChange(tab)}
-                className={cn(
-                  "px-3.5 py-1.5 text-xs font-sans-clean uppercase tracking-wider border transition-colors cursor-pointer",
-                  selected
-                    ? "border-[#C1FE00] bg-[#C1FE00] text-[#1B1918] font-bold"
-                    : "border-[#F7F2EB]/20 bg-[#242120] text-[#B8B2A9] hover:text-[#F7F2EB] hover:border-[#F7F2EB]/45"
-                )}
-              >
-                {tab} [{String(count).padStart(2, "0")}]
-              </button>
-            );
-          })}
-        </div>
+        {hasMultipleCategories ? (
+          <div
+            className="flex flex-wrap gap-2"
+            role="tablist"
+            aria-label="Filter design books"
+          >
+            {BOOK_FILTERS.map((tab) => {
+              const count =
+                tab === "ALL"
+                  ? books.length
+                  : books.filter((b) => b.category === tab).length;
+              const selected = filter === tab;
+              return (
+                <button
+                  key={tab}
+                  type="button"
+                  role="tab"
+                  aria-selected={selected}
+                  onClick={() => handleFilterChange(tab)}
+                  className={cn(
+                    "px-3.5 py-1.5 text-xs font-sans-clean uppercase tracking-wider border transition-colors cursor-pointer",
+                    selected
+                      ? "border-[#C1FE00] bg-[#C1FE00] text-[#1B1918] font-bold"
+                      : "border-[#F7F2EB]/20 bg-[#242120] text-[#B8B2A9] hover:text-[#F7F2EB] hover:border-[#F7F2EB]/45"
+                  )}
+                >
+                  {tab} [{String(count).padStart(2, "0")}]
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          <div className="flex items-center gap-3">
+            <span className="bg-[#304598] px-3 py-1 font-editorial text-sm sm:text-base tracking-[-0.03em] text-[#F7F2EB]">
+              UI/UX Case Studies [{String(books.length).padStart(2, "0")}]
+            </span>
+            <span className="hidden sm:inline font-sans-clean text-xs italic text-[#B8B2A9]">
+              click centered book for reading mode
+            </span>
+          </div>
+        )}
 
         <div className="flex items-center gap-2">
           <button
