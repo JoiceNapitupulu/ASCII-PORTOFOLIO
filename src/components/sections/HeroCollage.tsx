@@ -61,7 +61,7 @@ export function HeroCollage() {
         type="button"
         onClick={() => scrollToSection("about")}
         aria-label="About Joice — jump to About section"
-        className="group absolute left-[7%] top-[-0.5%] z-10 w-[72%] transition-transform duration-300 hover:-rotate-2 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[#C1FE00] cursor-pointer"
+        className="group absolute left-[0%] top-[-10%] z-10 w-[84%] transition-transform duration-300 hover:-rotate-2 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[#C1FE00] cursor-pointer"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -89,7 +89,7 @@ export function HeroCollage() {
       </button>
 
       {/* 4. Silver iPod Overlapping Bottom-Right with Play/Pause Pill */}
-      <div className="absolute left-[34%] top-[57%] z-30 w-[63%] rotate-[4deg] transition-transform duration-300 hover:rotate-[2deg]">
+      <div className="absolute left-[38%] top-[65%] z-30 w-[60%] rotate-[4deg] transition-transform duration-300 hover:rotate-[2deg]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/hero/ipod.png"
