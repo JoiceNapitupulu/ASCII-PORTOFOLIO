@@ -42,11 +42,11 @@ export function HeroCollage() {
   };
 
   return (
-    <div className="relative mx-auto w-full max-w-[440px] aspect-[440/355] select-none">
+    <div className="relative mx-auto w-full max-w-[460px] aspect-[702/579] select-none">
       <audio ref={audioRef} src="/hero/steeeam.m4a" loop preload="none" />
 
       {/* 1. Retro MS Paint Toolbar (left) */}
-      <div className="absolute left-[6%] top-[19%] z-10 w-[14.5%] transition-transform duration-300 hover:-translate-y-1.5">
+      <div className="absolute left-[-4.5%] top-[8%] z-20 w-[24%] transition-transform duration-300 hover:-translate-y-1.5">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/hero/tools.png"
@@ -61,7 +61,7 @@ export function HeroCollage() {
         type="button"
         onClick={() => scrollToSection("about")}
         aria-label="About Joice — jump to About section"
-        className="group absolute left-[33%] top-[4%] z-20 w-[35%] transition-transform duration-300 hover:-rotate-2 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[#C1FE00] cursor-pointer"
+        className="group absolute left-[7%] top-[-0.5%] z-10 w-[72%] transition-transform duration-300 hover:-rotate-2 hover:-translate-y-1 focus-visible:outline-2 focus-visible:outline-[#C1FE00] cursor-pointer"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -77,7 +77,7 @@ export function HeroCollage() {
         type="button"
         onClick={() => scrollToSection("about")}
         aria-label="Who's this? Jump to About me"
-        className="absolute left-[67%] top-[43%] z-20 w-[29%] transition-transform duration-300 hover:scale-105 cursor-pointer"
+        className="absolute left-[67%] top-[37%] z-20 w-[34%] transition-transform duration-300 hover:scale-105 cursor-pointer"
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
@@ -89,7 +89,7 @@ export function HeroCollage() {
       </button>
 
       {/* 4. Silver iPod Overlapping Bottom-Right with Play/Pause Pill */}
-      <div className="absolute left-[40%] top-[56%] z-30 w-[56%] rotate-[4deg] transition-transform duration-300 hover:rotate-[2deg]">
+      <div className="absolute left-[34%] top-[57%] z-30 w-[63%] rotate-[4deg] transition-transform duration-300 hover:rotate-[2deg]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src="/hero/ipod.png"
@@ -107,7 +107,7 @@ export function HeroCollage() {
           aria-pressed={playing}
           aria-label={playing ? "Pause Steeeam track" : "Play Steeeam track"}
           className={cn(
-            "absolute left-[48%] top-[62%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-sans-clean font-semibold shadow-lg backdrop-blur-md transition-all cursor-pointer",
+            "absolute left-[51%] top-[64%] -translate-x-1/2 -translate-y-1/2 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-sans-clean font-semibold shadow-lg backdrop-blur-md transition-all cursor-pointer",
             playing
               ? "bg-[#C1FE00] text-[#1B1918] ring-2 ring-[#C1FE00]/60"
               : "bg-[#1B1918]/85 text-[#F7F2EB] border border-white/25 hover:bg-[#1B1918]"
