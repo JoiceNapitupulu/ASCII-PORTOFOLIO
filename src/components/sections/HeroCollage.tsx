@@ -88,6 +88,25 @@ export function HeroCollage() {
         />
       </button>
 
+      {/* 3b. Spotify Profile Sticker */}
+      <a
+        href="https://open.spotify.com/user/31kurcqmsz63m4vneyvglboktpyy?si=807064e200f24115"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Open Joice's Spotify profile"
+        title="Joice on Spotify"
+        className="group absolute left-[84%] top-[55%] z-40 flex h-10 w-10 sm:h-11 sm:w-11 -rotate-[10deg] items-center justify-center rounded-full bg-[#1DB954] ring-2 ring-[#F7F2EB]/90 shadow-[0_12px_24px_rgba(0,0,0,0.55)] transition-transform duration-300 hover:scale-110 hover:-rotate-3 focus-visible:outline-2 focus-visible:outline-[#C1FE00]"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="#191414"
+          aria-hidden="true"
+          className="h-6 w-6 sm:h-7 sm:w-7"
+        >
+          <path d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.563.387-.857.207-2.348-1.435-5.304-1.76-8.785-.964-.335.077-.67-.133-.746-.469-.077-.335.132-.67.469-.746 3.809-.871 7.077-.496 9.713 1.115.293.18.386.563.206.857zm1.224-2.723c-.226.367-.706.482-1.073.257-2.687-1.652-6.785-2.131-9.965-1.166-.413.125-.849-.106-.973-.517-.125-.413.106-.849.518-.973 3.632-1.102 8.147-.568 11.234 1.328.366.226.482.707.259 1.071zm.105-2.835C14.692 8.95 9.375 8.775 6.297 9.71c-.493.15-1.016-.128-1.166-.622-.149-.493.129-1.016.623-1.166 3.532-1.073 9.404-.865 13.115 1.338.445.264.59.838.327 1.282-.264.443-.838.59-1.281.324z" />
+        </svg>
+      </a>
+
       {/* 4. Silver iPod Overlapping Bottom-Right with Play/Pause Pill */}
       <div className="absolute left-[38%] top-[65%] z-30 w-[60%] rotate-[4deg] transition-transform duration-300 hover:rotate-[2deg]">
         {/* eslint-disable-next-line @next/next/no-img-element */}
