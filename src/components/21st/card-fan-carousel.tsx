@@ -56,15 +56,17 @@ function getHeightMultiplier(width: number) {
 
 function getSlotConfig(totalCards: number, slot: number) {
   if (totalCards >= MAX_VISIBLE) return FAN_POSITIONS[slot];
-  const center = totalCards >> 1;
-  const distance = totalCards > 1 ? (slot - center) / center : 0;
+  const mid = (totalCards - 1) / 2;
+  const distance = mid > 0 ? (slot - mid) / mid : 0;
   const absDistance = Math.abs(distance);
+  const maxSpreadX = Math.min(30, (totalCards - 1) * 7.2);
+  const maxRot = Math.min(21, (totalCards - 1) * 5);
   return {
-    rot: distance * 21,
-    scale: 1.0 - 0.2244 * absDistance * absDistance,
-    x: distance * 30,
-    y: absDistance * absDistance * 7.3,
-    zIndex: 10 - Math.abs(slot - center),
+    rot: distance * maxRot,
+    scale: 1.0 - 0.14 * absDistance * absDistance,
+    x: distance * maxSpreadX,
+    y: absDistance * absDistance * 5.2,
+    zIndex: 10 - Math.round(Math.abs(slot - mid)),
   };
 }
 
@@ -235,7 +237,7 @@ export default function CardFanCarousel({
 
     let activeSlot: number | null = null;
     let leaveTimer: ReturnType<typeof setTimeout> | null = null;
-    const centerSlot = visibleEntries.length >> 1;
+    const centerSlot = (visibleEntries.length - 1) / 2;
 
     const updateHoverLayout = (hoveredSlot: number | null) => {
       const mult = getResponsiveMultiplier(window.innerWidth);
@@ -260,7 +262,7 @@ export default function CardFanCarousel({
             const normalized =
               centerSlot > 0 ? (slot - centerSlot) / centerSlot : 0;
             const pushStrength =
-              8 *
+              (visibleEntries.length <= 4 ? 4.5 : 8) *
               (1 - Math.abs(normalized)) *
               (1 + 0.2 * Math.max(0, 3 - distance));
 
@@ -290,7 +292,7 @@ export default function CardFanCarousel({
           ease: "elastic.out(1,.75)",
           overwrite: "auto",
         });
-        gsap.set(el, { zIndex: base.zIndex });
+        gsap.set(el, { zIndex: hoveredSlot === slot ? 20 : base.zIndex });
       });
     };
 
