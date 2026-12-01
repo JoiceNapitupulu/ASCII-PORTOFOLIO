@@ -5,15 +5,20 @@ import { ArrowUpRight, Disc3, ExternalLink, GitBranch } from "lucide-react";
 import DiscCascadeCarousel, {
   type DiscCascadeItem,
 } from "@/components/21st/disc-cascade-carousel";
-import BookCarouselReadingMode from "@/components/21st/book-carousel-reading-mode";
 import CardFanCarousel from "@/components/21st/card-fan-carousel";
 import { FLAGSHIP_PROJECTS, type ProjectItem } from "@/data/projects";
-import { GRAPHIC_DESIGN_CARDS, UIUX_BOOKS } from "@/data/designBooks";
+import { GRAPHIC_DESIGN_CARDS } from "@/data/designBooks";
 import { ProjectDetailModal } from "@/components/sections/ProjectDetailModal";
 import { PinkAsciiCloud } from "@/components/ascii/NadiaOrnaments";
 import { cn } from "@/lib/utils";
 
-const FILTER_TABS = ["ALL", "Fullstack", "AI & Mobile", "Systems & DB"] as const;
+const FILTER_TABS = [
+  "ALL",
+  "Fullstack",
+  "AI & Mobile",
+  "Systems & DB",
+  "UI/UX",
+] as const;
 type FilterTab = (typeof FILTER_TABS)[number];
 
 /**
@@ -190,44 +195,33 @@ export function ProjectsSection() {
         </div>
 
         {/* Nadia Purple Italic "my works" over Pink Dotted ASCII Clouds */}
-        <div className="relative mt-20 mb-8 flex flex-col items-center justify-center text-center">
+        <div className="relative mt-20 mb-6 flex flex-col items-center justify-center text-center">
           <div className="pointer-events-none opacity-80 overflow-hidden max-w-full">
             <PinkAsciiCloud />
           </div>
           <h3 className="-mt-12 sm:-mt-16 font-editorial italic text-6xl sm:text-7xl lg:text-[90px] leading-none tracking-[-0.03em] text-[#990DCE]">
             my works
           </h3>
-          <p className="mt-3 font-sans-clean text-xs sm:text-sm italic text-[#B8B2A9]">
-            UI/UX Case Studies in 3D Reading Mode &amp; Graphic Design Posters
-          </p>
-        </div>
-
-        {/* 1. UI/UX Case Studies — 3D Book Carousel Reading Mode */}
-        <BookCarouselReadingMode books={UIUX_BOOKS} />
-
-        {/* 2. Graphic Design Archive — 21st.dev Card Fan Carousel */}
-        <div className="mt-20">
-          <div className="flex flex-col items-center text-center mb-6">
-            <div className="inline-flex items-center gap-3">
-              <h4 className="font-editorial text-4xl sm:text-5xl text-white tracking-[-0.02em]">
-                Graphic Design
-              </h4>
-              <span className="bg-[#304598] px-2.5 py-1 font-editorial text-xs sm:text-sm tracking-[-0.03em] text-[#F7F2EB]">
-                hover to fan · click to inspect
-              </span>
-            </div>
+          <div className="mt-3 flex flex-wrap items-center justify-center gap-2.5">
+            <span className="font-sans-clean text-xs sm:text-sm italic text-[#B8B2A9]">
+              Graphic Design Archive
+            </span>
+            <span className="bg-[#304598] px-2.5 py-0.5 font-editorial text-xs sm:text-sm tracking-[-0.03em] text-[#F7F2EB]">
+              hover to fan · click to inspect
+            </span>
           </div>
-
-          <CardFanCarousel
-            cards={GRAPHIC_DESIGN_CARDS.map((w) => ({
-              imgUrl: w.imgUrl,
-              alt: w.title,
-              title: w.title,
-              subtitle: `${w.organization} · ${w.year}`,
-            }))}
-            works={GRAPHIC_DESIGN_CARDS}
-          />
         </div>
+
+        {/* Graphic Design Archive — 21st.dev Card Fan Carousel */}
+        <CardFanCarousel
+          cards={GRAPHIC_DESIGN_CARDS.map((w) => ({
+            imgUrl: w.imgUrl,
+            alt: w.title,
+            title: w.title,
+            subtitle: `${w.organization} · ${w.year}`,
+          }))}
+          works={GRAPHIC_DESIGN_CARDS}
+        />
       </div>
 
       {/* Case Study Drawer / Modal for Engineering Discs */}

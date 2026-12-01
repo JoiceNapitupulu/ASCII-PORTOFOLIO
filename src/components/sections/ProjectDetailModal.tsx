@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ExternalLink, GitBranch, X } from "lucide-react";
 import type { ProjectItem } from "@/data/projects";
 import { usePortfolio } from "@/components/providers/PortfolioProviders";
+import { cn } from "@/lib/utils";
 
 interface ProjectDetailModalProps {
   project: ProjectItem | null;
@@ -20,6 +21,13 @@ export function ProjectDetailModal({
   onClose,
 }: ProjectDetailModalProps) {
   const { setScrollLocked } = usePortfolio();
+  const [activePlate, setActivePlate] = useState<{ slug: string; idx: number }>({
+    slug: "",
+    idx: 0,
+  });
+
+  const plateIndex =
+    project && activePlate.slug === project.slug ? activePlate.idx : 0;
 
   useEffect(() => {
     setScrollLocked(Boolean(project));
@@ -113,6 +121,56 @@ export function ProjectDetailModal({
                   {project.summary}
                 </p>
               </div>
+
+              {/* Optional App Mockup Gallery (for UI/UX Case Studies) */}
+              {project.galleryImages && project.galleryImages.length > 0 && (
+                <div className="border border-[#F7F2EB]/15 bg-[#141211] p-4 space-y-3">
+                  <div className="flex items-center justify-center bg-[#1B1918] border border-[#F7F2EB]/10 p-3">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={
+                        project.galleryImages[plateIndex] ??
+                        project.galleryImages[0]
+                      }
+                      alt={`${project.title} screen preview ${plateIndex + 1}`}
+                      className="max-h-[340px] w-auto max-w-full object-contain"
+                    />
+                  </div>
+                  {project.galleryImages.length > 1 && (
+                    <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F7F2EB]/10">
+                      <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#B8B2A9]">
+                        Screen 0{plateIndex + 1} / 0
+                        {project.galleryImages.length}
+                      </span>
+                      <div className="flex gap-2">
+                        {project.galleryImages.map((src, i) => (
+                          <button
+                            key={src}
+                            type="button"
+                            onClick={() =>
+                              setActivePlate({ slug: project.slug, idx: i })
+                            }
+                            aria-label={`View screen ${i + 1}`}
+                            className={cn(
+                              "h-11 w-11 overflow-hidden border transition-colors cursor-pointer",
+                              plateIndex === i
+                                ? "border-[#C1FE00]"
+                                : "border-[#F7F2EB]/20 opacity-65 hover:opacity-100"
+                            )}
+                          >
+                            {/* eslint-disable-next-line @next/next/no-img-element */}
+                            <img
+                              src={src}
+                              alt=""
+                              className="h-full w-full object-cover"
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Metrics Grid */}
               {project.metrics.length > 0 && (

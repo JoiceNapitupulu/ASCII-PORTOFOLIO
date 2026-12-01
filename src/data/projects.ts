@@ -17,7 +17,7 @@ export interface ProjectItem {
   title: string;
   shortLabel: string;
   track: "engineering" | "design";
-  category: "Fullstack" | "AI & Mobile" | "Systems & DB" | "UI/UX & Visual";
+  category: "Fullstack" | "AI & Mobile" | "Systems & DB" | "UI/UX";
   year: string;
   role: string;
   organization: string;
@@ -27,6 +27,7 @@ export interface ProjectItem {
   highlights: string[];
   metrics: ProjectMetric[];
   tech: string[];
+  galleryImages?: string[];
   liveUrl?: string;
   githubUrl?: string;
   discPattern: DiscPattern;
@@ -298,39 +299,47 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
     ],
     visualTag: "DISC-07 // SYRS & 3NF SQL",
   },
-];
-
-export const DESIGN_ARCHIVE_PROJECTS: ProjectItem[] = [
   {
     id: "sora",
     slug: "sora",
-    title: "Sora — Boat Rental",
-    shortLabel: "SORA",
+    title: "Sora (Samosir E-Boat)",
+    shortLabel: "SORA E-BOAT",
     track: "design",
-    category: "UI/UX & Visual",
+    category: "UI/UX",
     year: "2025",
     role: "UX/UI Designer & Frontend Developer",
-    organization: "UX/UI Case Study & Tech Dev",
+    organization: "Final Course Project & Tech Dev",
     summary:
-      "Digital boat reservation and live dock availability experience eliminating physical queues and uncertainty for coastal & lake travelers.",
+      "Mobile application platform designed to provide tourists with a seamless, practical, and transparent way to book and pay for water transportation in the Samosir region of Lake Toba.",
     problem:
       "Tourists previously had to visit docks physically and wait in long lines without knowing whether boats were available.",
     solution:
-      "Designed a mobile-first booking flow with real-time vessel schedules, transparent pricing, and instant dock confirmation.",
+      "Designed an end-to-end mobile booking flow with live vessel schedules, transparent pricing, e-boarding, and a responsive TypeScript implementation.",
     highlights: [
-      "Mapped end-to-end traveler pain points from dock arrival to boarding.",
-      "Built high-contrast mobile booking screens and responsive TypeScript implementation.",
+      "Mapped end-to-end traveler pain points from dock arrival to water boarding.",
+      "Built mobile booking screens covering route discovery, vessel availability, and digital payment.",
+      "Implemented responsive TypeScript prototype backed by structured business plan.",
     ],
     metrics: [
+      { label: "Domain", value: "Lake Toba Mobility" },
       { label: "Focus", value: "Queue Elimination" },
-      { label: "Scope", value: "UX/UI + Dev" },
+      { label: "Deliverable", value: "UX/UI + TypeScript" },
     ],
     tech: ["Figma", "TypeScript", "UI/UX Research"],
+    galleryImages: [
+      "/designs/sora-app.png",
+      "/designs/sora-1.png",
+      "/designs/sora-2.png",
+    ],
     githubUrl: "https://github.com/JoiceNapitupulu/Boat-Rental",
     discPattern: "horizon",
     discPalette: ["#16443F", "#F4F4F0", "#95C4EB"],
-    discReviews: [],
-    visualTag: "UX-01 // TRAVEL & MOBILITY",
+    discLabelStyle: "arc",
+    discReviews: [
+      { source: "Case Study", quote: "Digitalizing Lake Toba's Water Transportation", stars: 5 },
+      { source: "Prototype", quote: "Real-Time Dock Availability & Booking", stars: 5 },
+    ],
+    visualTag: "DISC-08 // UI/UX CASE STUDY",
   },
   {
     id: "scholarsave",
@@ -338,29 +347,40 @@ export const DESIGN_ARCHIVE_PROJECTS: ProjectItem[] = [
     title: "ScholarSave",
     shortLabel: "SCHOLARSAVE",
     track: "design",
-    category: "UI/UX & Visual",
+    category: "UI/UX",
     year: "2025",
     role: "Product Designer & Business Strategist",
-    organization: "UX/UI Case Study & Business Plan",
+    organization: "Gemastik XVIII ICT Business Development",
     summary:
-      "Student-oriented financial saving and scholarship goal tracker uniting behavioral nudges with clean mobile fintech UX.",
+      "Exclusive Student Discount Platform developed at Institut Teknologi Del for Gemastik XVIII, transforming verified student status into everyday savings and curated merchant privileges.",
     problem:
-      "University students often lack structured budgeting tools tailored to semester expenses and scholarship milestones.",
+      "University students often lack a unified platform connecting verified student status with curated discounts and semester budgeting tools.",
     solution:
-      "Crafted a modular savings & goal-tracking mobile product paired with a sustainable student-centric business model.",
+      "Crafted a mobile fintech & student privilege product pairing clean discount discovery, verified student badges, and instant voucher redemption with an ICT business plan.",
     highlights: [
-      "Combined user-centric fintech wireframes with a full business plan.",
-      "Clear visual hierarchy for savings progress, reminders, and milestone goals.",
+      "Developed at Institut Teknologi Del for the Gemastik XVIII ICT Business Development competition.",
+      "Clear card-based visual hierarchy for student discount browsing and voucher redemption.",
+      "Paired user-centric Figma prototypes with a full sustainable business model.",
     ],
     metrics: [
-      { label: "Deliverable", value: "UX/UI + Business Plan" },
+      { label: "Competition", value: "Gemastik XVIII" },
+      { label: "Deliverable", value: "UX/UI + Biz Plan" },
       { label: "Platform", value: "Mobile iOS/Android" },
     ],
-    tech: ["Figma", "Product Strategy", "Design Systems"],
+    tech: ["Figma", "Design Systems", "Business Modeling"],
+    galleryImages: [
+      "/designs/scholarsave-app.png",
+      "/designs/scholarsave-1.png",
+      "/designs/scholarsave-2.png",
+    ],
     discPattern: "rings",
-    discPalette: ["#0D0D0D", "#D2FF00", "#F4F4F0"],
-    discReviews: [],
-    visualTag: "UX-02 // STUDENT FINTECH",
+    discPalette: ["#304598", "#C1FE00", "#F7F2EB"],
+    discLabelStyle: "block",
+    discReviews: [
+      { source: "Gemastik XVIII", quote: "Transforming Student Status Into Tangible Privilege", stars: 5 },
+      { source: "Product UX", quote: "Curated Discounts & Smart Savings Flow", stars: 5 },
+    ],
+    visualTag: "DISC-09 // UI/UX CASE STUDY",
   },
   {
     id: "whoosh",
@@ -368,29 +388,40 @@ export const DESIGN_ARCHIVE_PROJECTS: ProjectItem[] = [
     title: "WHOOSHH",
     shortLabel: "WHOOSHH",
     track: "design",
-    category: "UI/UX & Visual",
+    category: "UI/UX",
     year: "2025",
     role: "UI/UX Designer",
-    organization: "Travel Ticketing UX/UI Case Study",
+    organization: "High-Speed Train Booking Mobile Concept",
     summary:
-      "Streamlined high-speed transit ticketing interface engineered so students and travelers can complete ticket bookings in under 3 minutes.",
+      "Mobile application concept designed to simplify high-speed train booking in Indonesia, combining a modern Sage Green aesthetic with a paperless checkout flow under 3 minutes.",
     problem:
-      "Multi-step transit booking apps introduce cognitive friction during rush-hour ticket purchases.",
+      "Multi-step transit booking apps create unnecessary cognitive friction during rush-hour ticket purchases.",
     solution:
-      "Redesigned route selection, seat picking, and e-ticket checkout into a crisp, high-velocity 3-minute mobile journey.",
+      "Streamlined route selection, seat picking, and e-ticket generation into a clean, calming Sage Green mobile journey targeting sub-3-minute completion.",
     highlights: [
-      "Objective-driven checkout flow engineered for sub-3-minute completion.",
-      "High-contrast ticket summary cards optimized for quick gate scanning.",
+      "Engineered quick route selection and seat reservation for sub-3-minute ticket booking.",
+      "Calming Sage Green visual system minimizing visual clutter on mobile screens.",
+      "High-contrast paperless e-ticket pass built for fast station gate scanning.",
     ],
     metrics: [
       { label: "Booking Target", value: "< 3 Minutes" },
-      { label: "Focus", value: "Frictionless Checkout" },
+      { label: "Aesthetic", value: "Sage Green UI" },
+      { label: "Experience", value: "Paperless E-Ticket" },
     ],
     tech: ["Figma", "User Flows", "Mobile Prototyping"],
+    galleryImages: [
+      "/designs/whoosh-app.png",
+      "/designs/whoosh-1.png",
+      "/designs/whoosh-2.png",
+    ],
     discPattern: "stripes",
-    discPalette: ["#1D1D21", "#E4032E", "#F4F4F0"],
-    discReviews: [],
-    visualTag: "UX-03 // TRANSIT BOOKING",
+    discPalette: ["#273B33", "#C1FE00", "#F7F2EB"],
+    discLabelStyle: "arc",
+    discReviews: [
+      { source: "Speed Target", quote: "Book High-Speed Rail Tickets Under 3 Minutes", stars: 5 },
+      { source: "Visual Design", quote: "Quick, Intuitive, and Paperless Travel UX", stars: 5 },
+    ],
+    visualTag: "DISC-10 // UI/UX CASE STUDY",
   },
   {
     id: "joydee",
@@ -398,93 +429,39 @@ export const DESIGN_ARCHIVE_PROJECTS: ProjectItem[] = [
     title: "JoyDee",
     shortLabel: "JOYDEE",
     track: "design",
-    category: "UI/UX & Visual",
+    category: "UI/UX",
     year: "2025",
     role: "UI/UX Designer",
-    organization: "Mobile App UX/UI Case Study",
+    organization: "Mobile Product Exploration",
     summary:
-      "End-to-end mobile interface exploration focused on approachable visual rhythm, clear card hierarchy, and tactile micro-interactions.",
+      "A sweet digital experience exploration — premium dessert shop mobile app concept pairing minimalist UI, soft warm palettes, and personalized discovery.",
     problem:
-      "Everyday lifestyle interfaces often feel cluttered and visually exhausting on small viewports.",
+      "Everyday food & dessert ordering apps often feel visually noisy and overwhelming on compact mobile screens.",
     solution:
-      "Designed a balanced mobile component system prioritizing whitespace, crisp typography, and intuitive navigation.",
+      "Designed a warm, minimalist dessert ordering flow greeting users personally ('Hi, Rafayel!') and highlighting 'Our Top Picks' and 'What's New?' through reusable Figma components.",
     highlights: [
-      "Complete mobile UI flow documented as an interactive case study.",
-      "Reusable component tokens across onboarding, dashboard, and detail screens.",
+      "Personalized home discovery ('Hi, Rafayel!') guiding quick dessert selection.",
+      "Consistent reusable component library across home, customization, and checkout screens.",
+      "Generous whitespace keeping dessert visuals as the centerpiece.",
     ],
     metrics: [
-      { label: "Format", value: "End-to-End Case Study" },
-      { label: "Platform", value: "Mobile Interface" },
+      { label: "Concept", value: "Dessert Shop App" },
+      { label: "System", value: "Figma Components" },
+      { label: "UX Style", value: "Minimalist & Soft" },
     ],
     tech: ["Figma", "Component Library", "Prototyping"],
+    galleryImages: [
+      "/designs/joydee-app.png",
+      "/designs/joydee-1.png",
+      "/designs/joydee-2.png",
+    ],
     discPattern: "mosaic",
-    discPalette: ["#2D3F7A", "#E8B4C8", "#F4EFE6"],
-    discReviews: [],
-    visualTag: "UX-04 // MOBILE PRODUCT",
+    discPalette: ["#4B2C3E", "#FF1F9F", "#F7F2EB"],
+    discLabelStyle: "block",
+    discReviews: [
+      { source: "UI Exploration", quote: "A Sweet Minimalist Digital Experience", stars: 5 },
+      { source: "Flow Design", quote: "Seamless Discovery-to-Checkout Rhythm", stars: 5 },
+    ],
+    visualTag: "DISC-11 // UI/UX CASE STUDY",
   },
-  {
-    id: "sibangkom-ppatk",
-    slug: "sibangkom-simpati-ppatk",
-    title: "SIBANGKOM / SIMPATI",
-    shortLabel: "SIBANGKOM",
-    track: "design",
-    category: "UI/UX & Visual",
-    year: "2026",
-    role: "UI/UX Designer & Technical Liaison",
-    organization: "PPATK — HR Bureau (BERMAKNA) & IT Center (LOGIS)",
-    summary:
-      "High-fidelity Figma UI/UX mockups and interactive prototypes for PPATK's internal employee competency management system.",
-    problem:
-      "Complex government HR competency matrices needed intuitive digital screens that both HR stakeholders and software engineers could align on.",
-    solution:
-      "Translated BERMAKNA operational requirements into developer-ready interactive Figma prototypes for the IT Center (LOGIS).",
-    highlights: [
-      "Bridged non-technical HR requirements and engineering implementation.",
-      "Delivered clickable high-fidelity flows for employee competency tracking.",
-    ],
-    metrics: [
-      { label: "Stakeholders", value: "BERMAKNA × LOGIS" },
-      { label: "Deliverable", value: "Hi-Fi Figma System" },
-    ],
-    tech: ["Figma", "Interactive Prototyping", "Requirement Translation"],
-    discPattern: "halftone",
-    discPalette: ["#0D0D0D", "#F4F4F0", "#B8E600"],
-    discReviews: [],
-    visualTag: "UX-05 // GOV-TECH HR UX",
-  },
-  {
-    id: "kpu-himsi-branding",
-    slug: "kpu-himsi-multimedia",
-    title: "KPU IT Del & HIMSI",
-    shortLabel: "KPU × HIMSI",
-    track: "design",
-    category: "UI/UX & Visual",
-    year: "2026",
-    role: "Head of Multimedia, PR & Publication",
-    organization: "KPU IT Del 2026 & HIMSI",
-    summary:
-      "Cross-disciplinary visual branding, election debate publicity, campaign guidelines, and digital motion assets across campus organizations.",
-    problem:
-      "Campus-wide elections and student associations require cohesive, authoritative visual communication across multiple media channels.",
-    solution:
-      "Directed a 5-member cross-disciplinary multimedia team (Information Systems, Informatics, Software Engineering Tech) to unify brand identity and campaign rollout.",
-    highlights: [
-      "Led 5 division members across 3 engineering study programs for KPU IT Del 2026.",
-      "Produced consistent digital graphics and promotional videos for HIMSI.",
-    ],
-    metrics: [
-      { label: "Team Led", value: "5 Cross-Disciplinary" },
-      { label: "Scope", value: "Branding & PR" },
-    ],
-    tech: ["Figma", "Canva", "Visual Identity", "PR Direction"],
-    discPattern: "sunburst",
-    discPalette: ["#141414", "#E4032E", "#F4F4F0"],
-    discReviews: [],
-    visualTag: "UX-06 // BRAND DIRECTION",
-  },
-];
-
-export const ALL_PROJECTS: ProjectItem[] = [
-  ...FLAGSHIP_PROJECTS,
-  ...DESIGN_ARCHIVE_PROJECTS,
 ];
