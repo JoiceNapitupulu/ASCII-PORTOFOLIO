@@ -37,7 +37,7 @@ export function HeroSection() {
           <div className="lg:col-span-7">
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <span className="font-editorial italic text-3xl sm:text-4xl text-stroke-pink tracking-tight select-none">
-                whoami
+                Welcome to
               </span>
               <span className="px-2.5 py-0.5 bg-[#304598] text-[#F7F2EB] font-editorial text-sm sm:text-base tracking-[-0.03em]">
                 Joice&apos;s Portfolio
