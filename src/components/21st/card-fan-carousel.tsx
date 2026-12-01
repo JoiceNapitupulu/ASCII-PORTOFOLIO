@@ -94,6 +94,7 @@ export default function CardFanCarousel({
   const [centerIndex, setCenterIndex] = useState(
     needsPagination ? HALF : totalCards >> 1
   );
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const getVisibleMap = useCallback(
@@ -373,8 +374,9 @@ export default function CardFanCarousel({
 
   if (!totalCards) return null;
 
-  const activeWork = works?.[centerIndex];
-  const activeCard = cards[centerIndex];
+  const displayIndex = hoveredIndex ?? centerIndex;
+  const activeWork = works?.[displayIndex];
+  const activeCard = cards[displayIndex];
   const modalWork = lightboxIndex !== null ? works?.[lightboxIndex] : null;
   const modalCard = lightboxIndex !== null ? cards[lightboxIndex] : null;
 
@@ -383,6 +385,7 @@ export default function CardFanCarousel({
       <div className="flex items-center justify-center w-full max-w-[90rem]">
         <div
           ref={containerRef}
+          onMouseLeave={() => setHoveredIndex(null)}
           className="fan-layout flex relative justify-center items-center w-full max-w-[80rem]"
         >
           {cards.map((card, index) => (
@@ -390,6 +393,8 @@ export default function CardFanCarousel({
               key={`${card.imgUrl}-${index}`}
               type="button"
               onClick={() => setLightboxIndex(index)}
+              onMouseEnter={() => setHoveredIndex(index)}
+              onFocus={() => setHoveredIndex(index)}
               aria-label={`Inspect ${card.title || card.alt || `Design ${index + 1}`}`}
               className="fan-card group block cursor-pointer text-left focus-visible:outline-2 focus-visible:outline-[#C1FE00]"
             >
