@@ -28,6 +28,7 @@ export interface ProjectItem {
   metrics: ProjectMetric[];
   tech: string[];
   galleryImages?: string[];
+  galleryCaptions?: string[];
   liveUrl?: string;
   githubUrl?: string;
   discPattern: DiscPattern;
@@ -178,6 +179,22 @@ export const FLAGSHIP_PROJECTS: ProjectItem[] = [
       { label: "Sync Options", value: "SQLite / SQL Server" },
     ],
     tech: ["Dart", "Flutter", "SQLite", "SQL Server Express"],
+    galleryImages: [
+      "/projects/foxio/hero_showcase.png",
+      "/projects/foxio/01_home.png",
+      "/projects/foxio/02_focus.png",
+      "/projects/foxio/03_stats.png",
+      "/projects/foxio/04_shop.png",
+      "/projects/foxio/05_onboarding.png",
+    ],
+    galleryCaptions: [
+      "App Showcase — Cozy Fox Paper UI",
+      "Home & Mini Fox — Tasks, Habits & 3D/2D Mascot",
+      "Focus Timer — Pomodoro 15/25/45 min + Chime",
+      "Stats & Growth — Level, Streak & 7-Day Chart",
+      "Mini Fox Shop & Badges — 4 3D Accessories & 7 Badges",
+      "Onboarding — 3-Slide Introduction",
+    ],
     githubUrl: "https://github.com/JoiceNapitupulu/Foxio",
     discPattern: "sunburst",
     discPalette: ["#F2E3C6", "#D2452B", "#141414"],

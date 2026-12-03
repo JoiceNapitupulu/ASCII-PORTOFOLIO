@@ -132,8 +132,11 @@ export function ProjectDetailModal({
                         project.galleryImages[plateIndex] ??
                         project.galleryImages[0]
                       }
-                      alt={`${project.title} screen preview ${plateIndex + 1}`}
-                      className="max-h-[340px] w-auto max-w-full object-contain"
+                      alt={
+                        project.galleryCaptions?.[plateIndex] ||
+                        `${project.title} screen preview ${plateIndex + 1}`
+                      }
+                      className="max-h-[380px] w-auto max-w-full object-contain"
                     />
                   </div>
                   {project.galleryImages.length > 1 && (
@@ -141,6 +144,9 @@ export function ProjectDetailModal({
                       <span className="font-mono-tech text-[10px] uppercase tracking-wider text-[#B8B2A9]">
                         Screen 0{plateIndex + 1} / 0
                         {project.galleryImages.length}
+                        {project.galleryCaptions?.[plateIndex]
+                          ? ` · ${project.galleryCaptions[plateIndex]}`
+                          : ""}
                       </span>
                       <div className="flex gap-2">
                         {project.galleryImages.map((src, i) => (
